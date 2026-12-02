@@ -1,6 +1,4 @@
-// Supabase ki 2 cheezein yahan daalo (Supabase > Project Settings > API se milengi).
-// "anon public" key chhupane ki cheez nahi hai, wo public hi hoti hai. Kabhi "service_role" key mat daalna.
 window.BLESS_CONFIG = {
-  url: "YOUR_SUPABASE_URL",
-  key: "YOUR_SUPABASE_ANON_KEY"
+  url: "https://szxcqzndipeztszfggom.supabase.co",
+  key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN6eGNxem5kaXBlenRzemZnZ29tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxODczNjIsImV4cCI6MjExMTc2MzM2Mn0.e4tOwlkr4n3j8lwlyDYvzHvsLc2eVIv4hmk2gIqepHE"
 };
