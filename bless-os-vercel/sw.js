@@ -11,7 +11,7 @@ self.addEventListener("activate", function (e) {
   }));
   self.clients.claim();
 });
-// Pehle internet se naya version, na mile to saved version (offline chalega)
+// Try the network first, fall back to the saved copy when offline
 self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(
