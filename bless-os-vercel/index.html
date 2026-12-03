@@ -117,8 +117,8 @@ textarea{flex:1;resize:none;padding:16px 18px;font-size:14.5px}
 </head>
 <body>
 <div id="boot"><svg width="64" height="64" viewBox="0 0 64 64"><polygon points="32,4 57,18 57,46 32,60 7,46 7,18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M32 18L35 29L46 32L35 35L32 46L29 35L18 32L29 29Z" fill="var(--accent)"/></svg><b>BLESS</b><i></i></div>
-<div id="auth" style="display:none"><div class="acard"><svg width="56" height="56" viewBox="0 0 64 64" style="margin:0 auto"><polygon points="32,4 57,18 57,46 32,60 7,46 7,18" fill="none" stroke="#f4f2ee" stroke-width="2" stroke-linejoin="round"/><path d="M32 18L35 29L46 32L35 35L32 46L29 35L18 32L29 29Z" fill="#f0b27a"/></svg><h1>BLESS</h1><div id="am"></div><input id="ae" type="email" placeholder="Email" autocomplete="username"><input id="ap" type="password" placeholder="Password" autocomplete="current-password"><button class="abtn" id="ab1"></button><button class="alink" id="ab2"></button><button class="alink" id="ab3">Password bhool gaye?</button><a class="alink" href="/privacy.html" target="_blank" rel="noopener">Privacy</a></div></div>
-<div id="lock"><div id="lt"></div><div id="ld"></div><div id="pb" style="display:none;margin-top:34px;text-align:center" onclick="event.stopPropagation()"><input id="pi" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="PIN daalo" style="width:200px;text-align:center;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:#fff;font:inherit;font-size:18px;letter-spacing:.3em;outline:0"><div id="pe" style="height:20px;margin-top:10px;color:#ff9a9a;font-size:13px"></div></div><div id="lh">Unlock karne ke liye click ya Enter dabao</div></div>
+<div id="auth" style="display:none"><div class="acard"><svg width="56" height="56" viewBox="0 0 64 64" style="margin:0 auto"><polygon points="32,4 57,18 57,46 32,60 7,46 7,18" fill="none" stroke="#f4f2ee" stroke-width="2" stroke-linejoin="round"/><path d="M32 18L35 29L46 32L35 35L32 46L29 35L18 32L29 29Z" fill="#f0b27a"/></svg><h1>BLESS</h1><div id="am"></div><input id="ae" type="email" placeholder="Email" autocomplete="username"><input id="ap" type="password" placeholder="Password" autocomplete="current-password"><button class="abtn" id="ab1"></button><button class="alink" id="ab2"></button><button class="alink" id="ab3">Forgot password?</button><a class="alink" href="/privacy.html" target="_blank" rel="noopener">Privacy</a></div></div>
+<div id="lock"><div id="lt"></div><div id="ld"></div><div id="pb" style="display:none;margin-top:34px;text-align:center" onclick="event.stopPropagation()"><input id="pi" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Enter PIN" style="width:200px;text-align:center;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:#fff;font:inherit;font-size:18px;letter-spacing:.3em;outline:0"><div id="pe" style="height:20px;margin-top:10px;color:#ff9a9a;font-size:13px"></div></div><div id="lh">Click or press Enter to unlock</div></div>
 <div id="desk">
   <div id="top"><div class="l"><svg width="17" height="17" viewBox="0 0 64 64"><polygon points="32,4 57,18 57,46 32,60 7,46 7,18" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M32 18L35 29L46 32L35 35L32 46L29 35L18 32L29 29Z" fill="var(--accent)"/></svg><span id="appname">Bless OS</span></div>
   <div class="r"><button id="ib" style="display:none;align-items:center;background:rgba(240,178,122,.16);border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:3px 11px;font:inherit;font-size:12px;cursor:pointer">Install</button><button id="lk" aria-label="Lock" onclick="lockNow()" style="background:none;border:0;color:inherit;cursor:pointer;display:flex"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.2" r=".6"/></svg><svg width="20" height="16" viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="6" width="19" height="12" rx="3"/><path d="M23.5 10v4" stroke-linecap="round"/><rect x="4.5" y="8.5" width="12" height="7" rx="1.2" fill="currentColor" stroke="none"/></svg><b id="clock"></b></div></div>
@@ -139,7 +139,7 @@ setWall(store.get("wall","Dawn"));setAcc(store.get("acc","Amber"));
 var apps={
 notes:{t:"Notes",c:["#e8b04a","#c9822b"],i:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',w:440,h:340,r:function(b){
  var ta=document.createElement("textarea"),f=document.createElement("div");f.className="foot";f.innerHTML="<span id='wc'></span><span>Auto-saved</span>";
- ta.placeholder="Likhna shuru karo…";ta.value=store.get("notes","");
+ ta.placeholder="Start typing…";ta.value=store.get("notes","");
  var up=function(){var n=ta.value.trim()?ta.value.trim().split(/\s+/).length:0;f.firstChild.textContent=n+" words"};up();
  ta.oninput=function(){store.set("notes",ta.value);up()};b.appendChild(ta);b.appendChild(f)}},
 calc:{t:"Calculator",c:["#4a4f5c","#2a2d37"],i:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',w:300,h:440,r:function(b){
@@ -150,7 +150,7 @@ calc:{t:"Calculator",c:["#4a4f5c","#2a2d37"],i:'<rect x="5" y="3" width="14" hei
 browser:{t:"Browser",c:["#4a8fd9","#2a5fa8"],i:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',w:560,h:380,r:function(b){
  if(window.blessNative){
   var bt=function(id,p){return '<button id="'+id+'" style="background:none;border:0;color:var(--mute);cursor:pointer;display:flex">'+ic(p,16)+'</button>'};
-  b.innerHTML='<div class="addr">'+bt("bk",'<path d="M15 5l-7 7 7 7"/>')+bt("fw",'<path d="M9 5l7 7-7 7"/>')+bt("rl",'<path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/>')+'<input class="in" placeholder="Search ya address likho"></div><webview id="wv" src="https://duckduckgo.com" allowpopups style="flex:1;min-height:0;background:#fff"></webview>';
+  b.innerHTML='<div class="addr">'+bt("bk",'<path d="M15 5l-7 7 7 7"/>')+bt("fw",'<path d="M9 5l7 7-7 7"/>')+bt("rl",'<path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/>')+'<input class="in" placeholder="Search or enter address"></div><webview id="wv" src="https://duckduckgo.com" allowpopups style="flex:1;min-height:0;background:#fff"></webview>';
   var wv=b.querySelector("#wv"),ai=b.querySelector(".in");
   ai.onkeydown=function(e){if(e.key==="Enter"){var v=ai.value.trim();if(!v)return;wv.loadURL(v.indexOf("http")===0?v:(v.indexOf(".")>0&&v.indexOf(" ")<0)?"https://"+v:"https://duckduckgo.com/?q="+encodeURIComponent(v))}};
   b.querySelector("#bk").onclick=function(){if(wv.canGoBack())wv.goBack()};
@@ -159,7 +159,7 @@ browser:{t:"Browser",c:["#4a8fd9","#2a5fa8"],i:'<circle cx="12" cy="12" r="9"/><
   wv.addEventListener("did-navigate",function(e){ai.value=e.url});
   wv.addEventListener("did-navigate-in-page",function(e){ai.value=e.url});
   return}
- b.innerHTML='<div class="addr">'+ic('<circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/>',15)+'<input class="in" placeholder="Search ya address likho"></div><div class="start"><h2>Bless Browser</h2><p>Search likho ya neeche se site chuno. Site naye tab mein khulegi.</p><div id="ql" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px"></div></div>';
+ b.innerHTML='<div class="addr">'+ic('<circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/>',15)+'<input class="in" placeholder="Search or enter address"></div><div class="start"><h2>Bless Browser</h2><p>Type a search or pick a site below. It opens in a new tab.</p><div id="ql" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px"></div></div>';
  var inp=b.querySelector(".in");
  function go(v){v=v.trim();if(!v)return;var u=v.indexOf("http")===0?v:(v.indexOf(".")>0&&v.indexOf(" ")<0)?"https://"+v:"https://duckduckgo.com/?q="+encodeURIComponent(v);window.BlessPhone?BlessPhone.open(u):window.open(u,"_blank","noopener")}
  inp.onkeydown=function(e){if(e.key==="Enter")go(inp.value)};
@@ -173,26 +173,26 @@ settings:{t:"Settings",c:["#7b8497","#4c5364"],i:'<path d="M4 7h10M18 7h2M4 17h2
    Object.keys(presets).forEach(function(n){var e=document.createElement("button");e.className="btn";e.textContent=n;if(store.get("style","Glass")===n){e.style.borderColor="var(--accent)";e.style.color="var(--accent)"}e.onclick=function(){setStyle(n);show("a")};so.appendChild(e)});
    Object.keys(walls).forEach(function(n){var e=document.createElement("div");e.className="wp"+(store.get("wall","Dawn")===n?" on":"");e.style.background=walls[n];e.title=n;e.onclick=function(){setWall(n);show("a")};wo.appendChild(e)});
    Object.keys(accents).forEach(function(n){var e=document.createElement("div");e.className="ac"+(store.get("acc","Amber")===n?" on":"");e.style.background=accents[n];e.title=n;e.onclick=function(){setAcc(n);show("a")};ao.appendChild(e)})}
-  else if(p==="s"){var has=!!store.get("pin","");pane.innerHTML="<h3>Lock PIN</h3><p style='color:var(--mute);margin-bottom:12px;line-height:1.5'>"+(has?"PIN laga hua hai.":"Abhi PIN nahi hai.")+" 4 se 12 ank ka PIN rakho.</p><input id='np' type='password' inputmode='numeric' maxlength='12' placeholder='Naya PIN' style='width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit'><div style='margin-top:12px'><button class='btn' id='sp'>PIN save karo</button> "+(has?"<button class='btn' id='rp'>PIN hatao</button> ":"")+"<button class='btn' id='ln'>Abhi lock karo</button></div><p id='sm' style='color:var(--mute);margin-top:12px;font-size:13px'></p><p style='color:var(--mute);margin-top:18px;font-size:12px;line-height:1.5'>Dhyan do: ye sirf preview wala lock hai, asli security nahi. Asli OS mein ye system level par hoga.</p>";
+  else if(p==="s"){var has=!!store.get("pin","");pane.innerHTML="<h3>Lock PIN</h3><p style='color:var(--mute);margin-bottom:12px;line-height:1.5'>"+(has?"A PIN is set.":"No PIN is set.")+" Use a PIN of 4 to 12 digits.</p><input id='np' type='password' inputmode='numeric' maxlength='12' placeholder='New PIN' style='width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit'><div style='margin-top:12px'><button class='btn' id='sp'>Save PIN</button> "+(has?"<button class='btn' id='rp'>Remove PIN</button> ":"")+"<button class='btn' id='ln'>Lock now</button></div><p id='sm' style='color:var(--mute);margin-top:12px;font-size:13px'></p><p style='color:var(--mute);margin-top:18px;font-size:12px;line-height:1.5'>Note: this PIN only locks the screen inside the app. It is not full device security.</p>";
    var np=pane.querySelector("#np"),sm=pane.querySelector("#sm");
-   pane.querySelector("#sp").onclick=function(){if(!/^[0-9]{4,12}$/.test(np.value)){sm.textContent="PIN mein sirf 4 se 12 ank hone chahiye";return}hashPin(np.value).then(function(h){store.set("pin",h);show("s")})};
+   pane.querySelector("#sp").onclick=function(){if(!/^[0-9]{4,12}$/.test(np.value)){sm.textContent="PIN must be 4 to 12 digits";return}hashPin(np.value).then(function(h){store.set("pin",h);show("s")})};
    var rp=pane.querySelector("#rp");if(rp)rp.onclick=function(){store.set("pin","");show("s")};
    pane.querySelector("#ln").onclick=lockNow;if(window.cloudSec)cloudSec(pane)}
-  else{pane.innerHTML="<h3>About</h3><div class='row'><span>System</span><span>Bless OS</span></div><div class='row'><span>Version</span><span>0.3 Preview</span></div><div class='row'><span>Build type</span><span>Web</span></div><div style='margin-top:18px'><button class='btn' id='cn'>Notes saaf karo</button></div>";
-   pane.querySelector("#cn").onclick=function(){store.set("notes","");this.textContent="Ho gaya"}}}
+  else{pane.innerHTML="<h3>About</h3><div class='row'><span>System</span><span>Bless OS</span></div><div class='row'><span>Version</span><span>0.3 Preview</span></div><div class='row'><span>Build type</span><span>Web</span></div><div style='margin-top:18px'><button class='btn' id='cn'>Clear notes</button></div>";
+   pane.querySelector("#cn").onclick=function(){store.set("notes","");this.textContent="Done"}}}
  w.querySelectorAll(".side button").forEach(function(x){x.onclick=function(){show(x.dataset.p)}});show("a");b.appendChild(w)}},
 files:{t:"Files",c:["#3b9be8","#2268ac"],i:"",w:520,h:380,r:function(b){
  var f=document.createElement("div");f.style.cssText="padding:8px;flex:1";var msg=document.createElement("div");msg.className="foot";msg.textContent="Bless / Home";
  var list=[["Documents",1,"Folder"],["Pictures",1,"Folder"],["Downloads",1,"Folder"],["notes.txt",0,store.get("notes","").length+" bytes"]];
  list.forEach(function(it){var r=document.createElement("div");r.className="fr";r.innerHTML=ic(it[1]?'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>':'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',22)+"<span>"+it[0]+"</span><span>"+it[2]+"</span>";
-  r.onclick=function(){if(it[1])msg.textContent="Bless / Home / "+it[0]+"  ·  ye folder abhi khaali hai";else launch("notes")};f.appendChild(r)});
+  r.onclick=function(){if(it[1])msg.textContent="Bless / Home / "+it[0]+"  ·  this folder is empty";else launch("notes")};f.appendChild(r)});
  b.appendChild(f);b.appendChild(msg)}},
 music:{t:"Music",c:["#d9468f","#a02a66"],i:"",w:360,h:560,r:function(b){
  var tr=[{n:"Slow Sunrise",root:220,sc:[0,3,5,7,10],bpm:70,len:180},{n:"City Lights",root:261.63,sc:[0,2,4,7,9],bpm:90,len:210},{n:"Monsoon Drive",root:196,sc:[0,2,3,5,7,9,10],bpm:80,len:195}];
  var cur=0,pos=0,pl=false,au=null,ctx=null,master=null,nextT=0,step=0,sid=null,prog=[0,3,4,2];
  function q(s){return b.querySelector(s)}
  function fm(s){s=Math.floor(s||0);return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
- b.innerHTML='<div style="padding:18px 22px 6px;display:flex;flex-direction:column;align-items:center"><div class="art" style="width:120px;height:120px">'+ic('<path d="M28 40V23l14-3v17"/><circle cx="24.5" cy="40" r="3.5"/><circle cx="38.5" cy="37" r="3.5"/>',44)+'</div><div id="mt" style="font-size:17px;font-weight:600;margin-top:12px;text-align:center"></div><div id="ms" style="color:var(--mute);font-size:13px"></div></div><div style="padding:4px 24px"><div class="bar" id="mb" style="cursor:pointer;height:6px"><i></i></div><div style="display:flex;justify-content:space-between;color:var(--mute);font-size:12px;margin-top:6px"><span id="mp"></span><span id="md"></span></div></div><div style="display:flex;justify-content:center;gap:14px;padding:10px"><button class="btn" id="pv" aria-label="Pichla"></button><button class="btn" id="pp" aria-label="Play"></button><button class="btn" id="nx" aria-label="Agla"></button></div><div style="display:flex;align-items:center;gap:10px;padding:0 24px 8px;color:var(--mute);font-size:12px">Awaaz<input id="vol" type="range" min="0" max="1" step="0.05" value="0.6" style="flex:1;accent-color:var(--accent)"></div><div style="padding:0 18px"><button class="btn" id="ad" style="width:100%">+ Apna gaana chalao</button><input id="fi" type="file" accept="audio/*" multiple style="display:none"></div><div id="pls" style="padding:8px 10px;flex:1;overflow:auto"></div>';
+ b.innerHTML='<div style="padding:18px 22px 6px;display:flex;flex-direction:column;align-items:center"><div class="art" style="width:120px;height:120px">'+ic('<path d="M28 40V23l14-3v17"/><circle cx="24.5" cy="40" r="3.5"/><circle cx="38.5" cy="37" r="3.5"/>',44)+'</div><div id="mt" style="font-size:17px;font-weight:600;margin-top:12px;text-align:center"></div><div id="ms" style="color:var(--mute);font-size:13px"></div></div><div style="padding:4px 24px"><div class="bar" id="mb" style="cursor:pointer;height:6px"><i></i></div><div style="display:flex;justify-content:space-between;color:var(--mute);font-size:12px;margin-top:6px"><span id="mp"></span><span id="md"></span></div></div><div style="display:flex;justify-content:center;gap:14px;padding:10px"><button class="btn" id="pv" aria-label="Previous"></button><button class="btn" id="pp" aria-label="Play"></button><button class="btn" id="nx" aria-label="Next"></button></div><div style="display:flex;align-items:center;gap:10px;padding:0 24px 8px;color:var(--mute);font-size:12px">Volume<input id="vol" type="range" min="0" max="1" step="0.05" value="0.6" style="flex:1;accent-color:var(--accent)"></div><div style="padding:0 18px"><button class="btn" id="ad" style="width:100%">+ Play your own music</button><input id="fi" type="file" accept="audio/*" multiple style="display:none"></div><div id="pls" style="padding:8px 10px;flex:1;overflow:auto"></div>';
  var P=ic('<path d="M7 4l13 8-13 8z"/>',20),S=ic('<path d="M8 5v14M16 5v14"/>',20);
  q("#pv").innerHTML=ic('<path d="M7 5v14M19 5L9 12l10 7z"/>',20);q("#nx").innerHTML=ic('<path d="M17 5v14M5 5l10 7-10 7z"/>',20);
  function fr(t,d){var n=t.sc.length;return t.root*Math.pow(2,(t.sc[((d%n)+n)%n]+12*Math.floor(d/n))/12)}
@@ -211,11 +211,11 @@ music:{t:"Music",c:["#d9468f","#a02a66"],i:"",w:360,h:560,r:function(b){
  function stopSound(){clearInterval(sid);sid=null;if(au){au.pause();au=null}if(ctx){try{ctx.close()}catch(e){}ctx=null;master=null}}
  function startTrack(){stopSound();var t=tr[cur];
   if(t.f){au=new Audio(t.f);au.volume=+q("#vol").value;au.onended=function(){go(1)};au.onloadedmetadata=function(){t.len=au.duration;ui()};au.play().catch(function(){pl=false;ui()})}
-  else{if(!ensure()){pl=false;q("#ms").textContent="Is browser mein awaaz support nahi hai";return}ctx.resume();nextT=ctx.currentTime+0.1;step=0;sid=setInterval(sched,250);sched()}}
+  else{if(!ensure()){pl=false;q("#ms").textContent="Sound is not supported in this browser";return}ctx.resume();nextT=ctx.currentTime+0.1;step=0;sid=setInterval(sched,250);sched()}}
  function toggle(){if(pl){pl=false;if(au)au.pause();if(ctx)ctx.suspend()}else{pl=true;if(au){au.play()}else if(ctx){ctx.resume()}else startTrack()}ui()}
  function go(d){cur=(cur+d+tr.length)%tr.length;pos=0;stopSound();if(pl)startTrack();list();ui()}
- function list(){var p=q("#pls");p.textContent="";tr.forEach(function(t,i){var r=document.createElement("div");r.className="fr";if(i===cur)r.style.background="var(--panel2)";var a=document.createElement("span");a.textContent=t.n;var c=document.createElement("span");c.textContent=t.f?"Meri file":"Bless Sound";r.appendChild(a);r.appendChild(c);r.onclick=function(){cur=i;pos=0;pl=true;startTrack();list();ui()};p.appendChild(r)})}
- function ui(){var t=tr[cur];q("#mt").textContent=t.n;if(!(pl===false&&q("#ms").textContent.indexOf("support")>-1))q("#ms").textContent=t.f?"Meri file":"Bless Sound";q("#md").textContent=fm(t.len);q("#mp").textContent=fm(pos);q(".bar i").style.width=(t.len?Math.min(100,pos/t.len*100):0)+"%";q("#pp").innerHTML=pl?S:P}
+ function list(){var p=q("#pls");p.textContent="";tr.forEach(function(t,i){var r=document.createElement("div");r.className="fr";if(i===cur)r.style.background="var(--panel2)";var a=document.createElement("span");a.textContent=t.n;var c=document.createElement("span");c.textContent=t.f?"My file":"Bless Sound";r.appendChild(a);r.appendChild(c);r.onclick=function(){cur=i;pos=0;pl=true;startTrack();list();ui()};p.appendChild(r)})}
+ function ui(){var t=tr[cur];q("#mt").textContent=t.n;if(!(pl===false&&q("#ms").textContent.indexOf("support")>-1))q("#ms").textContent=t.f?"My file":"Bless Sound";q("#md").textContent=fm(t.len);q("#mp").textContent=fm(pos);q(".bar i").style.width=(t.len?Math.min(100,pos/t.len*100):0)+"%";q("#pp").innerHTML=pl?S:P}
  q("#pp").onclick=toggle;q("#nx").onclick=function(){go(1)};q("#pv").onclick=function(){go(-1)};
  q("#vol").oninput=function(){var v=+this.value;if(master)master.gain.value=v;if(au)au.volume=v};
  q("#mb").onclick=function(e){if(au&&au.duration){var r=this.getBoundingClientRect();au.currentTime=au.duration*Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))}};
@@ -224,8 +224,8 @@ music:{t:"Music",c:["#d9468f","#a02a66"],i:"",w:360,h:560,r:function(b){
  var tm=setInterval(function(){if(!b.isConnected){stopSound();clearInterval(tm);return}if(pl){if(au)pos=au.currentTime;else{pos+=0.5;if(pos>=tr[cur].len)go(1)}}ui()},500);
  list();ui()}},
 camera:{t:"Camera",c:["#6a7385","#454c5b"],i:"",w:460,h:360,r:function(b){
- var msg='<div class="start"><h2>Camera</h2><p>Camera ki permission nahi mili, ya ye preview mein allowed nahi hai. Is page ko naye tab mein kholkar try karo.</p></div>';
- b.innerHTML='<div class="start"><p>Camera shuru ho raha hai…</p></div>';
+ var msg='<div class="start"><h2>Camera</h2><p>Camera permission was not granted, or the camera is not allowed in this view. Try opening this page in a new tab.</p></div>';
+ b.innerHTML='<div class="start"><p>Starting camera…</p></div>';
  try{navigator.mediaDevices.getUserMedia({video:true}).then(function(st){var v=document.createElement("video");v.autoplay=true;v.muted=true;v.playsInline=true;v.srcObject=st;v.style.cssText="width:100%;flex:1;min-height:0;object-fit:cover";b.innerHTML="";b.appendChild(v);var ob=setInterval(function(){if(!b.isConnected){st.getTracks().forEach(function(t){t.stop()});clearInterval(ob)}},1000)}).catch(function(){b.innerHTML=msg})}catch(e){b.innerHTML=msg}}},
 clock:{t:"Clock",c:["#6bbf59","#3f8a30"],i:"",w:340,h:410,r:function(b){
  b.innerHTML='<div style="padding:26px 20px 6px;text-align:center"><div id="ct" style="font-size:50px;font-weight:200;letter-spacing:-.02em"></div><div id="cd" style="color:var(--mute);margin-top:4px"></div></div><div style="margin:16px 18px;padding:16px;border-radius:14px;background:var(--panel2);text-align:center"><div style="color:var(--mute);font-size:12px;letter-spacing:.08em;text-transform:uppercase">Stopwatch</div><div id="sw" style="font-size:34px;font-weight:300;margin:6px 0 12px">00:00.0</div><button class="btn" id="s1">Start</button><button class="btn" id="s2">Reset</button></div>';
@@ -303,9 +303,9 @@ var dp=null,ib=document.getElementById("ib");
 var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone;
 var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;if(!standalone)ib.style.display="flex"});
-window.addEventListener("appinstalled",function(){ib.style.display="none";dp=null;toast("Bless OS install ho gaya")});
+window.addEventListener("appinstalled",function(){ib.style.display="none";dp=null;toast("Bless OS installed")});
 if(!standalone&&ios)ib.style.display="flex";
-ib.onclick=function(){if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;ib.style.display="none"})}else if(ios){toast("Is device par: Safari mein Share button dabao, phir Add to Home Screen chuno.")}else{toast("Browser ke menu (teen bindu) mein Install ya Add to Home Screen chuno.")}};
+ib.onclick=function(){if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;ib.style.display="none"})}else if(ios){toast("On this device: open Safari, tap Share, then choose Add to Home Screen.")}else{toast("Open your browser menu (three dots) and choose Install or Add to Home Screen.")}};
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("/sw.js").catch(function(){})}
 
 /* ---- Accounts + security ---- */
@@ -319,49 +319,49 @@ function did(){var d=store.get("did","");if(!d){d=(window.crypto&&crypto.randomU
 function logEv(ev){if(sb&&me)sb.from("login_events").insert({user_id:me.id,event:ev,device:devName()}).then(nop,nop)}
 function authMsg(m){$("am").textContent=m||""}
 function authUI(){var m=authMode;$("ae").style.display=m==="reset"?"none":"block";$("ap").autocomplete=m==="in"?"current-password":"new-password";
- $("ap").placeholder=m==="reset"?"Naya password (kam se kam 8 akshar)":"Password";
- $("ab1").textContent=m==="in"?"Login":m==="up"?"Account banao":"Naya password save karo";
- $("ab2").textContent=m==="in"?"Naya account banao":"Wapas login par jao";$("ab2").style.display=m==="reset"?"none":"inline";$("ab3").style.display=m==="in"?"inline":"none"}
+ $("ap").placeholder=m==="reset"?"New password (at least 8 characters)":"Password";
+ $("ab1").textContent=m==="in"?"Login":m==="up"?"Create account":"Save new password";
+ $("ab2").textContent=m==="in"?"Create new account":"Back to login";$("ab2").style.display=m==="reset"?"none":"inline";$("ab3").style.display=m==="in"?"inline":"none"}
 function showAuth(msg){$("auth").style.display="flex";authMsg(msg);authUI()}
 function wipeLocal(){["notes","pin","wall","acc","style"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}})}
 function doSignOut(msg){clearInterval(watch);var done=function(){me=null;$("ap").value="";showAuth(msg);lockNow()};sb.auth.signOut().then(done,done)}
 function pinFail(){pf++;pi.value="";var pe=$("pe");
  if(pf>=5){pf=0;logEv("pin_failed");
-  if(sb&&me){doSignOut("5 baar galat PIN. Surakshit rehne ke liye dobara login karo.")}
-  else{pe.textContent="Bahut galat koshishein. 30 second ruko.";pi.disabled=true;setTimeout(function(){pi.disabled=false;pe.textContent=""},30000)}}
- else pe.textContent="Galat PIN ("+pf+"/5)"}
+  if(sb&&me){doSignOut("Wrong PIN 5 times. For your safety, please log in again.")}
+  else{pe.textContent="Too many wrong attempts. Wait 30 seconds.";pi.disabled=true;setTimeout(function(){pi.disabled=false;pe.textContent=""},30000)}}
+ else pe.textContent="Wrong PIN ("+pf+"/5)"}
 function checkDevice(){if(!sb||!me)return;var uid=me.id;
  sb.from("profiles").select("locked").eq("id",uid).maybeSingle().then(function(p){
-  if(p.data&&p.data.locked){doSignOut("Ye account band kiya gaya hai.");return}
+  if(p.data&&p.data.locked){doSignOut("This account has been disabled.");return}
   sb.from("devices").select("status").eq("id",did()).eq("user_id",uid).maybeSingle().then(function(r){var s=r.data&&r.data.status;
-   if(s==="wipe"){wipeLocal();sb.from("devices").update({status:"wiped"}).eq("id",did()).eq("user_id",uid).then(nop,nop);doSignOut("Is device ka Bless OS data door se mita diya gaya.")}
-   else if(s==="lock"){doSignOut("Ye device door se lock kiya gaya. Dobara login karo.")}
+   if(s==="wipe"){wipeLocal();sb.from("devices").update({status:"wiped"}).eq("id",did()).eq("user_id",uid).then(nop,nop);doSignOut("Bless OS data on this device was erased remotely.")}
+   else if(s==="lock"){doSignOut("This device was locked remotely. Please log in again.")}
    else sb.from("devices").update({last_seen:new Date().toISOString()}).eq("id",did()).eq("user_id",uid).then(nop,nop)},nop)},nop)}
 function afterLogin(user){me=user;$("auth").style.display="none";
  sb.from("devices").upsert({id:did(),user_id:me.id,name:devName()},{onConflict:"user_id,id",ignoreDuplicates:true}).then(function(){
   sb.from("devices").update({status:"active"}).eq("id",did()).eq("user_id",me.id).in("status",["lock","wiped"]).then(function(){
    logEv("login");sb.rpc("clear_failed_logins").then(nop,nop);checkDevice();clearInterval(watch);watch=setInterval(checkDevice,20000)},nop)},nop)}
 function doAuth(){var em=$("ae").value.trim(),pw=$("ap").value;
- if(authMode==="reset"){if(pw.length<8){authMsg("Password kam se kam 8 akshar ka rakho");return}
+ if(authMode==="reset"){if(pw.length<8){authMsg("Password must be at least 8 characters");return}
   sb.auth.updateUser({password:pw}).then(function(r){if(r.error){authMsg(r.error.message)}else{authMode="in";sb.auth.getSession().then(function(s){if(s.data.session)afterLogin(s.data.session.user)})}});return}
- if(!em||!pw){authMsg("Email aur password dono daalo");return}
- if(authMode==="up"){if(pw.length<8){authMsg("Password kam se kam 8 akshar ka rakho");return}
-  sb.auth.signUp({email:em,password:pw}).then(function(r){if(r.error){authMsg(r.error.message)}else if(r.data&&r.data.session){afterLogin(r.data.user)}else{authMode="in";authUI();authMsg("Email par bheje link se account confirm karo, phir login karo.")}});return}
+ if(!em||!pw){authMsg("Enter both email and password");return}
+ if(authMode==="up"){if(pw.length<8){authMsg("Password must be at least 8 characters");return}
+  sb.auth.signUp({email:em,password:pw}).then(function(r){if(r.error){authMsg(r.error.message)}else if(r.data&&r.data.session){afterLogin(r.data.user)}else{authMode="in";authUI();authMsg("Confirm your account using the link sent to your email, then log in.")}});return}
  sb.rpc("login_allowed",{p_email:em}).then(function(a){
-  if(a.data===false){authMsg("Bahut zyada galat koshishein. 15 minute baad try karo.");return}
+  if(a.data===false){authMsg("Too many failed attempts. Try again in 15 minutes.");return}
   sb.auth.signInWithPassword({email:em,password:pw}).then(function(r){
-   if(r.error){sb.rpc("record_failed_login",{p_email:em}).then(nop,nop);authMsg("Email ya password galat hai")}
+   if(r.error){sb.rpc("record_failed_login",{p_email:em}).then(nop,nop);authMsg("Incorrect email or password")}
    else{afterLogin(r.data.user)}})},nop)}
 if(cloud){
  if(location.hash.indexOf("type=recovery")>-1)authMode="reset";
  $("auth").style.display="flex";authUI();
  $("ab1").onclick=doAuth;
  $("ab2").onclick=function(){authMode=authMode==="in"?"up":"in";authUI();authMsg("")};
- $("ab3").onclick=function(){var em=$("ae").value.trim();if(!em){authMsg("Pehle email daalo");return}sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin}).then(function(){authMsg("Agar ye email registered hai to password badalne ka link bhej diya gaya hai.")})};
+ $("ab3").onclick=function(){var em=$("ae").value.trim();if(!em){authMsg("Enter your email first");return}sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin}).then(function(){authMsg("If this email is registered, a password reset link has been sent.")})};
  $("ap").onkeydown=function(e){if(e.key==="Enter")doAuth()};
  $("ae").onkeydown=function(e){if(e.key==="Enter")doAuth()};
- sb.auth.onAuthStateChange(function(ev){if(ev==="PASSWORD_RECOVERY"){authMode="reset";showAuth("Naya password daalo")}});
- sb.auth.getSession().then(function(r){if(authMode==="reset"){showAuth("Naya password daalo")}else if(r.data&&r.data.session){afterLogin(r.data.session.user)}});
+ sb.auth.onAuthStateChange(function(ev){if(ev==="PASSWORD_RECOVERY"){authMode="reset";showAuth("Enter a new password")}});
+ sb.auth.getSession().then(function(r){if(authMode==="reset"){showAuth("Enter a new password")}else if(r.data&&r.data.session){afterLogin(r.data.session.user)}});
  document.addEventListener("visibilitychange",function(){if(!document.hidden)checkDevice()});
  window.addEventListener("error",function(e){if(!sb||!me||ec>=5)return;ec++;sb.from("error_logs").insert({user_id:me.id,message:String(e.message||"error").slice(0,300)}).then(nop,nop)});
 }
@@ -370,26 +370,26 @@ function cloudSec(pane){if(!sb||!me)return;
  function h3(t,top){var e=document.createElement("h3");e.textContent=t;if(top)e.style.marginTop="22px";box.appendChild(e);return e}
  function btn(t,fn){var b=document.createElement("button");b.className="btn";b.textContent=t;b.onclick=fn;return b}
  h3("Account");var em=document.createElement("p");em.style.cssText="margin-bottom:10px;word-break:break-all";em.textContent=me.email||"";box.appendChild(em);
- box.appendChild(btn("Sign out",function(){logEv("logout");setTimeout(function(){doSignOut("Aap sign out ho gaye.")},400)}));
- box.appendChild(btn("Doosre sab devices se sign out",function(){sb.auth.signOut({scope:"others"}).then(function(){logEv("signout_others");toast("Doosre sab devices sign out ho gaye.")})}));
- h3("Aapke devices",1);var dl=document.createElement("div");dl.textContent="Load ho raha hai...";box.appendChild(dl);
+ box.appendChild(btn("Sign out",function(){logEv("logout");setTimeout(function(){doSignOut("You have been signed out.")},400)}));
+ box.appendChild(btn("Sign out of all other devices",function(){sb.auth.signOut({scope:"others"}).then(function(){logEv("signout_others");toast("Signed out of all other devices.")})}));
+ h3("Your devices",1);var dl=document.createElement("div");dl.textContent="Loading...";box.appendChild(dl);
  function loadDevices(){sb.from("devices").select("id,name,status,last_seen").order("last_seen",{ascending:false}).then(function(r){dl.textContent="";
   (r.data||[]).forEach(function(d){var cur=d.id===did(),row=document.createElement("div");row.className="row";
-   var a=document.createElement("span");a.textContent=d.name+(cur?" (ye device)":"")+(d.status!=="active"?" ["+d.status+"]":"")+" · "+new Date(d.last_seen).toLocaleDateString();row.appendChild(a);
+   var a=document.createElement("span");a.textContent=d.name+(cur?" (this device)":"")+(d.status!=="active"?" ["+d.status+"]":"")+" · "+new Date(d.last_seen).toLocaleDateString();row.appendChild(a);
    if(!cur){var s=document.createElement("span");
-    s.appendChild(btn("Lock",function(){sb.from("devices").update({status:"lock"}).eq("id",d.id).eq("user_id",me.id).then(function(){logEv("remote_lock");toast("Lock ka order bhej diya. Device online hote hi lock hoga.");loadDevices()})}));
-    s.appendChild(btn("Data mitao",function(){if(confirm("Is device se Bless OS ka data (notes, PIN) mita dena hai?")){sb.from("devices").update({status:"wipe"}).eq("id",d.id).eq("user_id",me.id).then(function(){logEv("remote_wipe");toast("Order bhej diya. Device online hote hi data mitega.");loadDevices()})}}));
+    s.appendChild(btn("Lock",function(){sb.from("devices").update({status:"lock"}).eq("id",d.id).eq("user_id",me.id).then(function(){logEv("remote_lock");toast("Lock request sent. The device will lock as soon as it is online.");loadDevices()})}));
+    s.appendChild(btn("Erase data",function(){if(confirm("Erase Bless OS data (notes, PIN) from this device?")){sb.from("devices").update({status:"wipe"}).eq("id",d.id).eq("user_id",me.id).then(function(){logEv("remote_wipe");toast("Erase request sent. Data will be erased as soon as the device is online.");loadDevices()})}}));
     row.appendChild(s)}
    dl.appendChild(row)})})}
  loadDevices();
  h3("Login history",1);var hl=document.createElement("div");box.appendChild(hl);
- var names={login:"Login",logout:"Logout",pin_failed:"5 galat PIN",remote_lock:"Door se lock",remote_wipe:"Door se data mitana",signout_others:"Doosre devices sign out"};
+ var names={login:"Login",logout:"Logout",pin_failed:"5 wrong PINs",remote_lock:"Remote lock",remote_wipe:"Remote erase",signout_others:"Signed out other devices"};
  sb.from("login_events").select("event,device,created_at").order("created_at",{ascending:false}).limit(8).then(function(r){(r.data||[]).forEach(function(x){var row=document.createElement("div");row.className="row";var a=document.createElement("span");a.textContent=(names[x.event]||x.event)+" · "+x.device;var b=document.createElement("span");b.textContent=new Date(x.created_at).toLocaleString();b.style.fontSize="12px";row.appendChild(a);row.appendChild(b);hl.appendChild(row)})});
- h3("Problem ya galat istemal report karo",1);
- var sel=document.createElement("select");sel.className="btn";[["security","Security"],["abuse","Galat istemal"],["bug","Bug"],["other","Kuch aur"]].forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];sel.appendChild(op)});box.appendChild(sel);
- var ta=document.createElement("textarea");ta.placeholder="Kya hua? (zyada se zyada 1000 akshar)";ta.maxLength=1000;ta.style.cssText="margin-top:8px;height:80px;flex:none;border:1px solid var(--line);border-radius:10px;padding:10px";box.appendChild(ta);
- var rm=document.createElement("p");rm.style.cssText="color:var(--mute);font-size:13px;margin-top:6px";box.appendChild(btn("Report bhejo",function(){var m=ta.value.trim();if(!m)return;sb.from("reports").insert({user_id:me.id,kind:sel.value,message:m}).then(function(r){if(r.error){rm.textContent="Report nahi gayi, dobara try karo."}else{ta.value="";rm.textContent="Report mil gayi, shukriya."}})}));box.appendChild(rm);
- var pv=document.createElement("p");pv.style.cssText="color:var(--mute);font-size:12px;line-height:1.5;margin-top:18px";pv.textContent="Hum sirf ye save karte hain: aapka email, login ka samay, device ka type, aur app ke error. Aapke notes, camera, awaaz ya screen ka koi data hum nahi dekhte. Poori jaankari Privacy page par hai.";box.appendChild(pv);
+ h3("Report a problem or misuse",1);
+ var sel=document.createElement("select");sel.className="btn";[["security","Security"],["abuse","Misuse"],["bug","Bug"],["other","Other"]].forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];sel.appendChild(op)});box.appendChild(sel);
+ var ta=document.createElement("textarea");ta.placeholder="What happened? (up to 1000 characters)";ta.maxLength=1000;ta.style.cssText="margin-top:8px;height:80px;flex:none;border:1px solid var(--line);border-radius:10px;padding:10px";box.appendChild(ta);
+ var rm=document.createElement("p");rm.style.cssText="color:var(--mute);font-size:13px;margin-top:6px";box.appendChild(btn("Send report",function(){var m=ta.value.trim();if(!m)return;sb.from("reports").insert({user_id:me.id,kind:sel.value,message:m}).then(function(r){if(r.error){rm.textContent="Report could not be sent. Please try again."}else{ta.value="";rm.textContent="Report received. Thank you."}})}));box.appendChild(rm);
+ var pv=document.createElement("p");pv.style.cssText="color:var(--mute);font-size:12px;line-height:1.5;margin-top:18px";pv.textContent="We only store your email, login times, device type and app errors. We never see your notes, camera, microphone or screen. Full details are on the Privacy page.";box.appendChild(pv);
  pane.appendChild(box)}
 </script>
 </body>
